@@ -10,10 +10,10 @@ use WikiPage;
 /**
  * Import bundled help + templates onto this wiki.
  *
- * MediaWiki 1.40+:
+ * MediaWiki 1.43+:
  *   php maintenance/run.php SaintapediaGraph:importPages
  *
- * MediaWiki 1.39 (direct):
+ * Direct entry point (also MediaWiki 1.43+):
  *   php extensions/SaintapediaGraph/maintenance/importPages.php
  *
  * @ingroup Maintenance

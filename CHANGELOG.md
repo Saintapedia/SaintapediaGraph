@@ -3,6 +3,7 @@
 ## Unreleased
 
 - MediaWiki 1.47 compatibility: drop fallbacks to the global `Title` / `Html` aliases (removed in 1.47); the namespaced classes are used on 1.43 too.
+- Minimum MediaWiki is now 1.43 (`extension.json` requires `>= 1.43.0`); 1.39–1.42 are no longer supported.
 - `importPages --examples` imports collision-safe '''OrgDemo''' / '''GrantDemo''' Cargo templates, a fictional archdiocese → diocese → parish tree, sample grants, and `Saintapedia Graph demo`. Not imported by default (a wiki may already have Organization / Grant).
 - mediawiki.org draft documents the example import. Paste `docs/mediawiki.org-Extension-SaintapediaGraph.wikitext` by hand; it is not a wiki catalog page.
 - Help / README / mediawiki.org draft: gallery of uses (dioceses, deaneries, orders, schools, consecrators, grants, patrons, clusters).
