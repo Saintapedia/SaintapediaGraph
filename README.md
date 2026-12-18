@@ -11,7 +11,7 @@ The **editor-facing** reference is the bundled help page (`docs/Help-Saintapedia
 | **Version** | 0.2.5 |
 | **Directory** | `extensions/SaintapediaGraph` (name must match the ResourceLoader path) |
 | **Parser functions** | `{{#saintapedia_graph:…}}`, alias `{{#cargo_mermaid:…}}` |
-| **Requires** | MediaWiki 1.39+, PHP 8.1+, **Cargo** |
+| **Requires** | MediaWiki 1.43+, PHP 8.1+, **Cargo** |
 | **Mermaid** | Bundled 10.9.1 (`resources/lib/mermaid.min.js`) — Extension:Mermaid is **not** required |
 | **Languages** | **English only** for errors / warnings (`i18n/en.json` + `qqq.json`) |
 | **Help** | [docs/Help-Saintapedia_Graph.wikitext](docs/Help-Saintapedia_Graph.wikitext) |
@@ -58,9 +58,8 @@ wfLoadExtension( 'SaintapediaGraph' );
 Also in the repo at `docs/import/`. Regenerated with `php maintenance/buildImportXml.php`.
 
 ```sh
-# MediaWiki 1.40+
 php maintenance/run.php SaintapediaGraph:importPages
-# MediaWiki 1.39
+# or, the direct entry point:
 php extensions/SaintapediaGraph/maintenance/importPages.php
 
 # Preview:  --dry-run

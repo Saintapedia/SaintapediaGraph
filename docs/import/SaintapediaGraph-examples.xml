@@ -10,7 +10,7 @@
       <origin>0</origin>
       <model>wikitext</model>
       <format>text/x-wiki</format>
-      <text bytes="22096" xml:space="preserve">{{#seo:|title=Help:Saintapedia Graph}}
+      <text bytes="22107" xml:space="preserve">{{#seo:|title=Help:Saintapedia Graph}}
 {{DISPLAYTITLE:Help:Saintapedia Graph}}
 {{Saintapedia Graph examples}}
 
@@ -24,7 +24,7 @@ __TOC__
 
 * This extension (Saintapedia Graph)
 * [[mw:Extension:Cargo|Extension:Cargo]] — data comes from Cargo tables, not from wikitext lists
-* MediaWiki 1.39+ / PHP 8.1+
+* MediaWiki 1.43+ / PHP 8.1+
 
 &apos;&apos;&apos;You do &apos;&apos;not&apos;&apos; need Extension:Mermaid.&apos;&apos;&apos; Saintapedia Graph ships Mermaid 10.9.1 and renders diagrams itself.
 
@@ -581,7 +581,7 @@ Admins (from the wiki root):
 php maintenance/run.php SaintapediaGraph:importPages
 &lt;/pre&gt;
 
-MediaWiki 1.39:
+Or the direct entry point:
 
 &lt;pre&gt;
 php extensions/SaintapediaGraph/maintenance/importPages.php
