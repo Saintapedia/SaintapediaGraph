@@ -95,20 +95,17 @@ class ImportPages extends Maintenance {
 
 	/**
 	 * @param string $text
-	 * @return \MediaWiki\Title\Title|\Title|null
+	 * @return \MediaWiki\Title\Title|null
 	 */
 	private function newTitle( string $text ) {
 		if ( class_exists( \MediaWiki\Title\Title::class ) ) {
 			return \MediaWiki\Title\Title::newFromText( $text );
 		}
-		if ( class_exists( \Title::class ) ) {
-			return \Title::newFromText( $text );
-		}
 		return null;
 	}
 
 	/**
-	 * @param \MediaWiki\Title\Title|\Title $title
+	 * @param \MediaWiki\Title\Title $title
 	 * @return \MediaWiki\User\User|User
 	 */
 	private function systemUser() {
@@ -128,7 +125,7 @@ class ImportPages extends Maintenance {
 	}
 
 	/**
-	 * @param \MediaWiki\Title\Title|\Title $title
+	 * @param \MediaWiki\Title\Title $title
 	 * @param string $text
 	 * @param string $summary
 	 */
