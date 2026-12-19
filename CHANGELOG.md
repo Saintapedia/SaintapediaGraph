@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-18
 
 - MediaWiki 1.47 compatibility: drop fallbacks to the global `Title` / `Html` aliases (removed in 1.47); the namespaced classes are used on 1.43 too.
 - Minimum MediaWiki is now 1.43 (`extension.json` requires `>= 1.43.0`); 1.39–1.42 are no longer supported.

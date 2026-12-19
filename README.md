@@ -8,7 +8,7 @@ The **editor-facing** reference is the bundled help page (`docs/Help-Saintapedia
 
 | | |
 |---|---|
-| **Version** | 0.2.5 |
+| **Version** | 0.3.0 |
 | **Directory** | `extensions/SaintapediaGraph` (name must match the ResourceLoader path) |
 | **Parser functions** | `{{#saintapedia_graph:…}}`, alias `{{#cargo_mermaid:…}}` |
 | **Requires** | MediaWiki 1.43+, PHP 8.1+, **Cargo** |
@@ -19,7 +19,7 @@ The **editor-facing** reference is the bundled help page (`docs/Help-Saintapedia
 | **mediawiki.org** | Draft: [docs/mediawiki.org-Extension-SaintapediaGraph.wikitext](docs/mediawiki.org-Extension-SaintapediaGraph.wikitext) → [Extension:SaintapediaGraph](https://www.mediawiki.org/wiki/Extension:SaintapediaGraph) |
 | **Changelog** | [CHANGELOG.md](CHANGELOG.md) |
 
-Deploy **`v0.2.5` or `main`**. Do not deploy `v0.2.4` / `v0.2.3` / `v0.2.2` / `v0.2.1` — `v0.2.4` is docs-only and still uses Mermaid `securityLevel: 'loose'`.
+Deploy **`v0.3.0`** (or `v0.2.5` and later). Do not deploy `v0.2.4` / `v0.2.3` / `v0.2.2` / `v0.2.1` — `v0.2.4` is docs-only and still uses Mermaid `securityLevel: 'loose'`.
 
 ## Contents
 
@@ -45,7 +45,7 @@ wfLoadExtension( 'Cargo' );
 wfLoadExtension( 'SaintapediaGraph' );
 ```
 
-3. Check `Special:Version` for **Saintapedia Graph 0.2.5**.
+3. Check `Special:Version` for **Saintapedia Graph 0.3.0**.
 4. Import help + templates — **Special:Import** (no shell) or the maintenance script.
 
 **Special:Import:** download the **raw** dump (file must start with `<?xml version="1.0"`), then `Special:Import` → upload (needs the `import` right). Do not save the GitHub HTML file page — that fails with `crossorigin`.
@@ -183,7 +183,7 @@ Names are case-insensitive; spaces and hyphens become underscores (`join on` = `
 
 **One query vs dual.** `tables=A,B` + `join on=` is one result set. `nodes_table` + `edges_table` is two queries — use it when Type/Country live on the organization row.
 
-Not in 0.2.5: N-hop expand, Sankey, hover field tooltips, SVG/PNG export.
+Not in 0.3.0: N-hop expand, Sankey, hover field tooltips, SVG/PNG export.
 
 ## Examples
 
@@ -308,7 +308,7 @@ CI runs that suite on PHP 8.1, 8.2, and 8.3.
 
 After `wfLoadExtension( 'SaintapediaGraph' )` on a wiki:
 
-1. `Special:Version` shows **0.2.5** and `ext.saintapediaGraph`.
+1. `Special:Version` shows **0.3.0** and `ext.saintapediaGraph`.
 2. `php maintenance/run.php SaintapediaGraph:importPages` (add `--overwrite` if pages exist; add `--examples` for OrgDemo/GrantDemo).
 3. Confirm Help + both templates (and, with `--examples`, `Help:Saintapedia Graph/Examples`).
 4. Render an org chart and a dual-table funding graph.
