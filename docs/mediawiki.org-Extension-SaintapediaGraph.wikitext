@@ -1,99 +1,142 @@
-<!--
-  Create https://www.mediawiki.org/wiki/Extension:SaintapediaGraph
-  and paste this page (omit this comment if you prefer).
-
-  Status is "beta": used toward production on Saintapedia, English UI only,
-  first public listing. Bump to "stable" after it has run on production.
--->
 {{Extension
-|name                   = SaintapediaGraph
-|status                 = beta
-|type1                  = parser function
-|hook1                  = ParserFirstCallInit
-|author                 = Saintapedia contributors
-|description            = Turns [[Extension:Cargo|Cargo]] query results into interactive [https://mermaid.js.org/ Mermaid] flowcharts (org charts, funding networks, styled/grouped graphs)
-|version                = 0.2.5
-|update                 = 2026-08-15
-|compatibility policy   = master
-|mediawiki              = 1.43+
-|php                    = 8.1+
-|needs-updatephp        = No
-|license                = GPL-2.0-or-later
-|download               = {{GithubDownload|Saintapedia|SaintapediaGraph}} [https://github.com/Saintapedia/SaintapediaGraph/archive/refs/tags/v0.2.5.tar.gz v0.2.5 tarball]
-|readme                 = [https://github.com/Saintapedia/SaintapediaGraph/blob/main/README.md README]
-|changelog              = [https://github.com/Saintapedia/SaintapediaGraph/blob/main/CHANGELOG.md CHANGELOG]
-|help                   = [https://github.com/Saintapedia/SaintapediaGraph/blob/main/docs/Help-Saintapedia_Graph.wikitext Help:Saintapedia Graph (source)]
-|example                = [https://dev.saintapedia.org/ dev.saintapedia.org]
-|parameters             = <nowiki/>
-* <code>$wgSaintapediaGraphDefaultDirection</code>
-* <code>$wgSaintapediaGraphDefaultLimit</code>
-* <code>$wgSaintapediaGraphMaxLimit</code>
-* <code>$wgSaintapediaGraphClickable</code>
-* <code>$wgSaintapediaGraphDefaultTheme</code>
-* <code>$wgSaintapediaGraphUseStandaloneRenderer</code>
-* <code>$wgSaintapediaGraphWarnCycles</code>
-* <code>$wgSaintapediaGraphBreakCycles</code>
-* <code>$wgSaintapediaGraphStylePalette</code>
+| status               = stable
+| type1                = parser function
+| hook1                = ParserFirstCallInit
+| description          = Turns {{ll|Extension:Cargo|Cargo}} query results into interactive [https://mermaid.js.org/ Mermaid] flowcharts — org charts, funding networks, styled and grouped graphs
+| author               = [[User:PhotographerTom|Tom O'Neill]], Saintapedia contributors
+| maintainer           = [[User:PhotographerTom|Tom O'Neill]]
+| version              = 0.3.0
+| update               = 2026-12-18
+| compatibility policy = main
+| mediawiki            = 1.43+
+| php                  = 8.1+
+| needs-updatephp      = No
+| license              = GPL-2.0-or-later
+| download             = {{GithubDownload|Saintapedia|SaintapediaGraph}}
+| readme               = [https://github.com/Saintapedia/SaintapediaGraph/blob/main/README.md README]
+| changelog            = [https://github.com/Saintapedia/SaintapediaGraph/blob/main/CHANGELOG.md CHANGELOG]
+| help                 = [https://saintapedia.org/wiki/Help:Saintapedia_Graph Help:Saintapedia Graph]
+| example              = [https://saintapedia.org/wiki/Help:Saintapedia_Graph/Examples Example gallery on Saintapedia]
+| parameters           = <nowiki/>
+* $wgSaintapediaGraphDefaultDirection
+* $wgSaintapediaGraphDefaultLimit
+* $wgSaintapediaGraphMaxLimit
+* $wgSaintapediaGraphClickable
+* $wgSaintapediaGraphDefaultTheme
+* $wgSaintapediaGraphUseStandaloneRenderer
+* $wgSaintapediaGraphWarnCycles
+* $wgSaintapediaGraphBreakCycles
+* $wgSaintapediaGraphStylePalette
 }}
 
-'''SaintapediaGraph''' is a MediaWiki extension that turns [[Extension:Cargo|Cargo]] tables into interactive [https://mermaid.js.org/ Mermaid] flowcharts. It is maintained for [https://saintapedia.org/ Saintapedia] (org charts and funder → fundee networks) and is usable on any wiki that already runs Cargo.
+The '''SaintapediaGraph''' extension turns {{ll|Extension:Cargo|Cargo}} tables into interactive [https://mermaid.js.org/ Mermaid] flowcharts through the parser function <code><nowiki>{{#saintapedia_graph:}}</nowiki></code>. A Cargo query supplies the rows; the extension derives nodes and edges from named columns and renders a clickable diagram whose nodes link back to wiki pages. Three shapes are supported: parent/child hierarchies (org charts), one-row-per-arrow networks, and dual-table graphs where node attributes and edges live in separate Cargo tables.
 
-It does '''not''' require [[Extension:Mermaid]]. Mermaid 10.9.1 is bundled and loaded via ResourceLoader from the wiki origin.
+It does '''not''' require {{ll|Extension:Mermaid|Mermaid}}. Mermaid 10.9.1 is bundled and served from the wiki origin by ResourceLoader, so no CDN is contacted. No database tables are created, so <code>update.php</code> is not needed.
 
-{{note|type=reminder|User-visible messages are '''English only''' (<code>i18n/en.json</code>). Other interface languages fall back to English. There is no translatewiki.net project yet.}}
+Developed for [https://saintapedia.org/ Saintapedia] (diocese and parish org charts, funder → fundee grant networks), and usable on any wiki already running Cargo.
 
-== Requirements ==
+== Features ==
 
-* MediaWiki 1.43 or later
-* PHP 8.1 or later
-* [[Extension:Cargo]]
+* Three diagram modes from one parser function: hierarchy, edge, and dual-table
+* Nodes link to the wiki pages the rows came from (same-origin local paths only)
+* Colour nodes by any Cargo column (<code>style_by</code>) and group them into subgraphs (<code>subgraph_by</code>)
+* Edge captions from a column (<code>edge_label</code>), and a choice of arrow styles
+* Directed-cycle detection: warn about, or automatically drop, cycle-closing edges
+* Built-in Mermaid themes, allowlisted, with per-diagram override
+* Row caps per Cargo query with a visible warning when a graph is truncated
+* <code>format=raw</code> (aliases <code>source</code>, <code>text</code>) prints the generated Mermaid source for debugging
+* Bundled help page, two wrapper templates, and an optional set of worked examples
+* Mermaid is bundled (MIT) and loaded same-origin — no CDN, and Extension:Mermaid is not required
+
+'''Not yet supported''' (0.3.0): N-hop graph expansion, Sankey diagrams, hover tooltips on nodes, and SVG/PNG export.
 
 == Installation ==
 
+{{Warning|Deploy '''0.2.5''' or later. Do '''not''' deploy the <code>v0.2.4</code>, <code>v0.2.3</code>, <code>v0.2.2</code>, or <code>v0.2.1</code> tags: <code>v0.2.4</code> is docs-only and still initialises Mermaid with <code>securityLevel: 'loose'</code> rather than the hardened <code>'antiscript'</code> setting shipped in 0.2.5.}}
+
 {{ExtensionInstall
 |SaintapediaGraph
-|download-link=[https://github.com/Saintapedia/SaintapediaGraph/archive/refs/tags/v0.2.5.tar.gz Download v0.2.5]
 |registration=required
 |localsettingsearly=wfLoadExtension( 'Cargo' );
-|custom-steps=
-* Optional: import the bundled help page and templates. Easiest is [[Special:Import]] of [https://raw.githubusercontent.com/Saintapedia/SaintapediaGraph/main/docs/import/SaintapediaGraph-help.xml SaintapediaGraph-help.xml] (reference Help + wrappers) or [https://raw.githubusercontent.com/Saintapedia/SaintapediaGraph/main/docs/import/SaintapediaGraph-examples.xml SaintapediaGraph-examples.xml] (plus OrgDemo / GrantDemo sample pages). Or from the shell:
+|custom-steps=* Requires {{ll|Extension:Cargo|Cargo}}. Load Cargo '''before''' this extension.
+* The directory must be named <code>SaintapediaGraph</code> — the ResourceLoader remote path depends on it.
+}}
+
+Clone from GitHub:
+
+<syntaxhighlight lang="bash">
+cd extensions/
+git clone https://github.com/Saintapedia/SaintapediaGraph.git SaintapediaGraph
+</syntaxhighlight>
+
+Add to <code>LocalSettings.php</code> '''after''' Cargo:
+
+<syntaxhighlight lang="php">
+wfLoadExtension( 'Cargo' );
+wfLoadExtension( 'SaintapediaGraph' );
+</syntaxhighlight>
+
+No database updates are required. Check <code>Special:Version</code> for '''Saintapedia Graph 0.3.0'''.
+
+=== Help page and templates ===
+
+The bundled help page and the <code>Org chart</code> / <code>Funding network</code> wrapper templates are optional but recommended. Wikis without shell access can use [[Special:Import]] with one of the XML dumps below — download the '''raw''' file (it must start with <code><nowiki><?xml version="1.0"</nowiki></code>), not the GitHub HTML page:
+
+* [https://raw.githubusercontent.com/Saintapedia/SaintapediaGraph/main/docs/import/SaintapediaGraph-help.xml SaintapediaGraph-help.xml] — help page and both wrapper templates
+* [https://raw.githubusercontent.com/Saintapedia/SaintapediaGraph/main/docs/import/SaintapediaGraph-examples.xml SaintapediaGraph-examples.xml] — the above plus worked examples and sample data
+
+From the shell:
+
 <syntaxhighlight lang="bash">
 php maintenance/run.php SaintapediaGraph:importPages
-# Sample diocese/parish Cargo tables (OrgDemo / GrantDemo, not Organization / Grant):
+# or, the direct entry point:
+php extensions/SaintapediaGraph/maintenance/importPages.php
+
+# Preview only:  --dry-run
+# Replace pages: --overwrite
+
+# Also import the sample OrgDemo / GrantDemo data and example pages:
 php maintenance/run.php SaintapediaGraph:importPages --examples
 php extensions/Cargo/maintenance/cargoRecreateData.php --table OrgDemo
 php extensions/Cargo/maintenance/cargoRecreateData.php --table GrantDemo
 </syntaxhighlight>
-The direct entry point <code>php extensions/SaintapediaGraph/maintenance/importPages.php</code> also works. Add <code>--dry-run</code> or <code>--overwrite</code> as needed. The sample uses fictional "Demo …" archdiocese / diocese / parish pages so it will not collide with a wiki's own Organization or Grant templates.
-}}
 
-The directory name must be <code>SaintapediaGraph</code> (the ResourceLoader remote path is hardcoded to that name). No <code>update.php</code> run is required.
+The sample tables are deliberately named <code>OrgDemo</code> and <code>GrantDemo</code> so they cannot collide with a wiki's own Organization or Grant templates, and the sample pages are a fictional archdiocese, its dioceses, and its parishes. The old title <code>Saintapedia Graph demo</code> now redirects to <code>Help:Saintapedia Graph/Examples</code>.
+
+'''Without shell access:''' importing the examples XML creates the sample pages and a Cargo template for each demo table (using <code>#cargo_declare</code>/<code>#cargo_store</code>), but the Cargo data tables themselves are not populated automatically. After the import, null-edit the imported <code>Template:OrgDemo</code> and <code>Template:GrantDemo</code> pages (open for editing and save with no changes) so Cargo registers the declarations, then use [[Special:CargoTables]] → '''Create data table''' for each. See <code>Help:Saintapedia Graph/Create tables</code> for the walkthrough; this replaces <code>cargoRecreateData.php</code> for wikis that can't run maintenance scripts.
 
 == Usage ==
 
-Parser functions: <code><nowiki>{{#saintapedia_graph: … }}</nowiki></code> and alias <code><nowiki>{{#cargo_mermaid: … }}</nowiki></code>.
+The parser function is <code><nowiki>{{#saintapedia_graph: … }}</nowiki></code>, with <code><nowiki>{{#cargo_mermaid: … }}</nowiki></code> kept as an alias. Parameter names are case-insensitive, and spaces or hyphens are read as underscores (<code>join on</code> = <code>join_on</code>).
 
-Pick '''one''' mode per diagram:
+Pick '''one''' mode per diagram. Mixing <code>parent_field</code> with <code>source_field</code>/<code>target_field</code> is an error.
 
 {| class="wikitable"
-! Mode
-! Required parameters
+! Mode !! Required parameters !! One row is !! Cargo queries
 |-
 | Hierarchy (org chart)
 | <code>tables=</code> + <code>parent_field=</code>
+| a child node
+| 1
 |-
 | Edge (network)
 | <code>tables=</code> + <code>source_field=</code> + <code>target_field=</code>
+| one arrow
+| 1
 |-
 | Dual-table
 | <code>nodes_table=</code> + <code>edges_table=</code> + source/target fields
+| a node, then an arrow
+| 2
 |}
 
-Dual mode runs two Cargo queries and counts as two expensive parser functions.
+Dual mode runs two Cargo queries and counts as two expensive parser functions against <code>$wgExpensiveParserFunctionLimit</code>.
 
 === Org chart ===
 
-<pre>
+Each row is a child; an empty <code>parent_field</code> makes it a root. Parents that have no row of their own are still drawn, and can inherit a subgraph grouping from their first child if they have no group of their own.
+
+<syntaxhighlight lang="wikitext">
 {{#saintapedia_graph:
 tables=Organizations
 |fields=_pageName=Name,ParentOrg,Type,Country
@@ -103,11 +146,28 @@ tables=Organizations
 |subgraph_by=Country
 |direction=TD
 }}
-</pre>
+</syntaxhighlight>
+
+=== Edge (network) ===
+
+Each row is one arrow from <code>source_field</code> to <code>target_field</code>. <code>style_by</code> and <code>subgraph_by</code> are read from the same row and are applied to the '''source''' node only.
+
+<syntaxhighlight lang="wikitext">
+{{#saintapedia_graph:
+tables=Patronage
+|fields=Saint,Place,Feast
+|source_field=Saint
+|target_field=Place
+|edge_label=Feast
+|direction=LR
+}}
+</syntaxhighlight>
 
 === Dual-table funding network ===
 
-<pre>
+The first query supplies node labels, links, colours, and groups; the second supplies the arrows. Endpoints missing from the node query are still drawn, unstyled, and edge rows never overwrite node styling. The edge query always runs with offset 0.
+
+<syntaxhighlight lang="wikitext">
 {{#saintapedia_graph:
 nodes_table=Organizations
 |nodes_fields=_pageName=Name,Type,Country
@@ -124,138 +184,134 @@ nodes_table=Organizations
 |direction=LR
 |theme=forest
 }}
-</pre>
+</syntaxhighlight>
 
-In dual mode, edge endpoints are usually page titles. Prefer <code>node_id=_pageName</code> so they match organization pages.
+In dual mode the edge endpoints are usually page titles, so prefer <code>node_id=_pageName</code> with <code>node_label=Name</code>. If <code>node_id=Name</code> is used instead, that column has to equal the page title or the arrows will not meet their nodes.
+
+=== Wrapper templates ===
+
+<code>importPages</code> installs two templates that cover the common cases without spelling out every parameter:
+
+<syntaxhighlight lang="wikitext">
+{{Org chart|table=Parishes|parent=Diocese|id=_pageName|style=Type}}
+{{Funding network|nodes=Organizations|edges=Grants|style=Type|edges_where=Year>=2023}}
+</syntaxhighlight>
 
 === Other uses ===
 
-Same three modes cover most Saintapedia-style pages. Swap table names to match the wiki:
+The same three modes cover most page types; only the table and column names change.
 
 {| class="wikitable"
-! Diagram
-! Mode
-! Idea
+! Diagram !! Mode !! Approach
 |-
-| Archdiocese → diocese → parish
-| Hierarchy
-| <code>parent_field=Diocese</code> (or <code>ParentOrg</code>)
+| Archdiocese → diocese → parish || Hierarchy || <code>parent_field=Diocese</code> (or <code>ParentOrg</code>)
 |-
-| One diocese's parishes
-| Hierarchy
-| Add <code>where=Diocese="…"</code>
+| One diocese's parishes || Hierarchy || add <code>where=Diocese="…"</code>
 |-
-| Deanery / family of parishes
-| Hierarchy
-| Parish parent = deanery page
+| Deanery or family of parishes || Hierarchy || parish parent is the deanery page
 |-
-| Religious province → houses
-| Hierarchy
-| <code>parent_field=Province</code>
+| Religious province → houses || Hierarchy || <code>parent_field=Province</code>
 |-
-| Catholic schools
-| Hierarchy
-| Parent = parish; <code>style_by=Level</code>
+| Schools under their parishes || Hierarchy || parent is the parish; <code>style_by=Level</code>
 |-
-| Episcopal consecration lineage
-| Hierarchy
-| <code>parent_field=Consecrator</code>
+| Episcopal consecration lineage || Hierarchy || <code>parent_field=Consecrator</code>
 |-
-| Foundation → parish grants
-| Dual-table
-| Nodes = places, edges = grant rows
+| Foundation → parish grants || Dual-table || nodes are places, edges are grant rows
 |-
-| One funder's portfolio
-| Edge
-| <code>where=Funder="…"</code>
+| One funder's portfolio || Edge || <code>where=Funder="…"</code>
 |-
-| Twin / clustered parishes
-| Edge
-| <code>link_style=&lt;--&gt;</code>
+| Twin or clustered parishes || Edge || <code>link_style=&lt;--&gt;</code>
 |-
-| Patron saint of a place
-| Edge
-| Saint → Place
+| Patron saint of a place || Edge || saint → place
 |-
-| Suppressed see → successor
-| Edge
-| <code>target_field=SucceededBy</code>
+| Suppressed see → successor || Edge || <code>target_field=SucceededBy</code>
 |}
 
-After <code>importPages --examples</code>, each of those is a <code>Help:Saintapedia Graph/…</code> page with the snippet and a live graph on the same page. Index: <code>Help:Saintapedia Graph/Examples</code>.
+After <code>importPages --examples</code>, each of those is its own <code>Help:Saintapedia Graph/…</code> page carrying the snippet and the live graph together; the index is <code>Help:Saintapedia Graph/Examples</code>.
 
-=== Debug ===
+=== Diagram parameters ===
 
-* <code>format=raw</code> — print Mermaid source instead of rendering
-* <code>theme=</code> — one of <code>default</code>, <code>base</code>, <code>dark</code>, <code>forest</code>, <code>neutral</code> (anything else falls back to <code>default</code> and warns)
-* <code>warn_cycles=yes</code> / <code>break_cycles=yes</code> — report or drop directed back-edges
+{| class="wikitable"
+! Parameter !! Default !! Role
+|-
+| <code>tables</code> / <code>table</code> || — || Cargo table(s). <code>join on</code> is required with more than one.
+|-
+| <code>fields</code>, <code>where</code>, <code>group by</code>, <code>having</code>, <code>order by</code>, <code>limit</code> || — || Passed to Cargo. Fields the diagram needs are appended automatically.
+|-
+| <code>offset</code> || <code>0</code> || Skip rows. Single-query modes only — dual mode's edge query always uses offset 0.
+|-
+| <code>nodes_*</code> / <code>edges_*</code> || — || Per-query equivalents for dual mode (<code>nodes_fields</code>, <code>edges_where</code>, …)
+|-
+| <code>direction</code> || site <code>TD</code> || <code>TD</code>/<code>TB</code>, <code>LR</code>, <code>BT</code>, <code>RL</code>
+|-
+| <code>node_id</code> || <code>_pageName</code> || Stable node identity
+|-
+| <code>node_label</code> || <code>node_id</code> || Visible node text
+|-
+| <code>page_field</code> || <code>_pageName</code> for hierarchy/dual; the endpoint value itself for edge mode || Page the node links to
+|-
+| <code>edge_label</code> || — || Arrow caption, truncated at about 64 characters
+|-
+| <code>style_by</code> / <code>subgraph_by</code> || — || Real Cargo column names: colour by, and group by. In edge mode these apply to the source node.
+|-
+| <code>link_style</code> || <code>--&gt;</code> || <code>--&gt;</code>, <code>-.-&gt;</code>, <code>==&gt;</code>, <code>---</code>, <code>&lt;--&gt;</code>
+|-
+| <code>clickable</code> || site <code>yes</code> || <code>yes</code>/<code>no</code> (also accepts <code>true</code>/<code>false</code>, <code>1</code>/<code>0</code>, <code>on</code>/<code>off</code>)
+|-
+| <code>theme</code> || site <code>default</code> || <code>default</code>, <code>base</code>, <code>dark</code>, <code>forest</code>, <code>neutral</code>
+|-
+| <code>warn_cycles</code> / <code>break_cycles</code> || <code>yes</code> / <code>no</code> || Report, or drop, cycle-closing edges
+|-
+| <code>format</code> || <code>mermaid</code> || <code>raw</code> (aliases <code>source</code>, <code>text</code>) prints the Mermaid source instead of rendering
+|}
 
-Full parameter list, template arguments, limits, and troubleshooting: [https://github.com/Saintapedia/SaintapediaGraph/blob/main/docs/Help-Saintapedia_Graph.wikitext Help:Saintapedia Graph (source)] and the [https://github.com/Saintapedia/SaintapediaGraph/blob/main/README.md README].
+Anything outside the allowlists (an unknown <code>theme</code>, a <code>limit</code> over the maximum or below 1) still renders the graph and adds a warning underneath it rather than failing the page. The full reference is on [https://saintapedia.org/wiki/Help:Saintapedia_Graph Help:Saintapedia Graph].
 
 == Configuration ==
 
-{| class="wikitable"
-! Variable
-! Default
-! Meaning
-|-
-| <code>$wgSaintapediaGraphDefaultDirection</code>
-| <code>TD</code>
-| <code>TD</code> / <code>LR</code> / <code>BT</code> / <code>RL</code>
-|-
-| <code>$wgSaintapediaGraphDefaultLimit</code>
-| <code>500</code>
-| Default <code>limit=</code> (per Cargo query)
-|-
-| <code>$wgSaintapediaGraphMaxLimit</code>
-| <code>1000</code>
-| Hard cap on rows '''per Cargo query'''. Dual-table mode runs two queries, so the total fetched can reach 2× this value.
-|-
-| <code>$wgSaintapediaGraphClickable</code>
-| <code>true</code>
-| Nodes link to wiki pages
-|-
-| <code>$wgSaintapediaGraphDefaultTheme</code>
-| <code>default</code>
-| Built-in Mermaid theme
-|-
-| <code>$wgSaintapediaGraphUseStandaloneRenderer</code>
-| <code>true</code>
-| Interactive render (<code>false</code> = source only)
-|-
-| <code>$wgSaintapediaGraphWarnCycles</code>
-| <code>true</code>
-| Warn when directed cycles exist
-|-
-| <code>$wgSaintapediaGraphBreakCycles</code>
-| <code>false</code>
-| Drop cycle-closing edges
-|-
-| <code>$wgSaintapediaGraphStylePalette</code>
-| 10 colors
-| Fills for <code>style_by</code>
-|}
+; <code>$wgSaintapediaGraphDefaultDirection</code>
+: Flowchart direction when <code>direction=</code> is omitted: <code>TD</code>, <code>LR</code>, <code>BT</code>, or <code>RL</code> (<code>TB</code> is read as <code>TD</code>). Default: <code>TD</code>.
+; <code>$wgSaintapediaGraphDefaultLimit</code>
+: Rows fetched per Cargo query when <code>limit=</code> is omitted. Default: <code>500</code>.
+; <code>$wgSaintapediaGraphMaxLimit</code>
+: Hard cap on rows '''per Cargo query'''. A requested <code>limit=</code> is clamped into <code>[1, max]</code> and the diagram warns that rows may be missing. Dual mode applies the cap to each of its two queries, so one page can fetch up to twice this many rows. Default: <code>1000</code>.
+; <code>$wgSaintapediaGraphClickable</code>
+: Whether nodes link to their wiki pages by default. Default: <code>true</code>.
+; <code>$wgSaintapediaGraphDefaultTheme</code>
+: Mermaid theme when <code>theme=</code> is omitted: <code>default</code>, <code>base</code>, <code>dark</code>, <code>forest</code>, or <code>neutral</code>. Default: <code>default</code>.
+; <code>$wgSaintapediaGraphUseStandaloneRenderer</code>
+: Emit interactive Mermaid containers. Set to <code>false</code> to show the generated source only. Default: <code>true</code>.
+; <code>$wgSaintapediaGraphWarnCycles</code>
+: Warn beneath the diagram when directed cycles are detected. Default: <code>true</code>.
+; <code>$wgSaintapediaGraphBreakCycles</code>
+: Drop the edges that close directed cycles instead of drawing them. Default: <code>false</code>.
+; <code>$wgSaintapediaGraphStylePalette</code>
+: Array of colours used for the <code>classDef</code> fills generated by <code>style_by</code>. Values are validated (hex, named colour, or a tight <code>rgb()</code>/<code>hsl()</code> form) and invalid entries are skipped. Default: ten qualitative colours.
 
-== Security and CSP ==
+== Security ==
 
-* Diagram source is stored base64-encoded in a <code>data-mermaid</code> attribute so MediaWiki HTML tidy cannot wrap Mermaid lines in <code>&lt;p&gt;</code>/<code>&lt;pre&gt;</code>.
-* Themes and <code>link_style</code> are allowlisted.
-* Mermaid is initialized with <code>securityLevel: 'antiscript'</code>. Click lines still work under that level; scripts inside SVG are blocked. The PHP builder only emits '''same-origin local paths''' from <code>Title::getLocalURL()</code> (no absolute or protocol-relative URLs).
-* Scripts are same-origin ResourceLoader only — no CDN. A wiki CSP should allow the wiki origin for <code>script-src</code>. Mermaid 10 also writes some inline SVG styles; a CSP that forbids inline style may leave diagrams unstyled.
+* Mermaid is initialised with <code>securityLevel: 'antiscript'</code> as of 0.2.5. Click targets still work at that level, and scripts inside the generated SVG are blocked. Earlier tags (<code>v0.2.1</code>–<code>v0.2.4</code>) used the less strict <code>'loose'</code> level and should not be deployed.
+* Click targets are same-origin local paths taken from <code>Title::getLocalURL()</code>. Absolute and protocol-relative URLs are discarded, so a diagram cannot link off-wiki.
+* Themes, arrow styles, and palette colours are allowlisted or validated before they reach the generated source.
+* Diagram source is base64-encoded into a <code>data-mermaid</code> attribute so MediaWiki's HTML tidy cannot reflow Mermaid's whitespace-sensitive syntax.
+
+=== Content Security Policy ===
+
+Scripts come only from the wiki's own ResourceLoader, never a CDN, so a CSP needs nothing beyond the wiki origin in <code>script-src</code>. Mermaid 10 does write some presentation styles into the SVG it builds, so <code>style-src</code> should allow either <code>'unsafe-inline'</code> or the wiki origin; a policy that forbids inline styles renders the diagrams unstyled rather than breaking them.
+
+Interactive rendering needs JavaScript. Without it, the page shows the Mermaid source inside <code>&lt;noscript&gt;</code>.
 
 == Languages ==
 
-UI strings (errors, warnings, <code>Special:Version</code> description, client render-failure title) are '''English only'''. Additional languages can be added as <code>i18n/&lt;code&gt;.json</code>; there is no translatewiki.net project yet.
+User-visible messages (errors, warnings, the <code>Special:Version</code> description) are '''English only''', in <code>i18n/en.json</code>. Wikis with another <code>$wgLanguageCode</code> still see English text. Further languages can be added as <code>i18n/&lt;code&gt;.json</code> in the repository; the extension is not yet on translatewiki.net.
 
 == See also ==
 
-* [[Extension:Cargo]]
-* [[Extension:Mermaid]] (not required)
+* {{ll|Extension:Cargo|Cargo}} — required; supplies the queried data
+* {{ll|Extension:Mermaid|Mermaid}} — a general-purpose Mermaid tag extension; '''not''' required by, and not used by, this extension
+* {{ll|Extension:SaintapediaDrilldown|SaintapediaDrilldown}} — companion extension for Cargo's Special:Drilldown
 * {{ll|Diagram extensions}}
-* [https://github.com/Saintapedia/SaintapediaGraph SaintapediaGraph on GitHub]
+* [https://github.com/Saintapedia/SaintapediaGraph/issues Issue tracker]
 
-{{Clear}}
-
-[[Category:Cargo extensions]]
-[[Category:Graph extensions]]
-[[Category:Parser function extensions]]
+[[Category:Graph extensions{{#translation:}}]]
+[[Category:Extensions by Saintapedia{{#translation:}}]]

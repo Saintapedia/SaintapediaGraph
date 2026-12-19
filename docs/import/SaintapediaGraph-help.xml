@@ -16,7 +16,7 @@
 
 &apos;&apos;&apos;Saintapedia Graph&apos;&apos;&apos; turns [[mw:Extension:Cargo|Cargo]] tables into interactive [https://mermaid.js.org/ Mermaid] flowcharts. Typical uses on this wiki are &apos;&apos;&apos;organization charts&apos;&apos;&apos; (who reports to whom) and &apos;&apos;&apos;funding networks&apos;&apos;&apos; (who funded whom). Any parent/child or source/target relationship stored in Cargo can be drawn the same way.
 
-{{note|This page documents &apos;&apos;&apos;Saintapedia Graph 0.2.5&apos;&apos;&apos;. Parser-function errors and warnings are &apos;&apos;&apos;English only&apos;&apos;&apos;; other interface languages still show English for those messages.}}
+{{note|This page documents &apos;&apos;&apos;Saintapedia Graph 0.3.0&apos;&apos;&apos;. Parser-function errors and warnings are &apos;&apos;&apos;English only&apos;&apos;&apos;; other interface languages still show English for those messages.}}
 
 __TOC__
 
