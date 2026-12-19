@@ -15,7 +15,7 @@
 |version                = 0.2.5
 |update                 = 2026-08-15
 |compatibility policy   = master
-|mediawiki              = 1.39+
+|mediawiki              = 1.43+
 |php                    = 8.1+
 |needs-updatephp        = No
 |license                = GPL-2.0-or-later
@@ -44,7 +44,7 @@ It does '''not''' require [[Extension:Mermaid]]. Mermaid 10.9.1 is bundled and l
 
 == Requirements ==
 
-* MediaWiki 1.39 or later
+* MediaWiki 1.43 or later
 * PHP 8.1 or later
 * [[Extension:Cargo]]
 
@@ -64,7 +64,7 @@ php maintenance/run.php SaintapediaGraph:importPages --examples
 php extensions/Cargo/maintenance/cargoRecreateData.php --table OrgDemo
 php extensions/Cargo/maintenance/cargoRecreateData.php --table GrantDemo
 </syntaxhighlight>
-On MediaWiki 1.39 run <code>php extensions/SaintapediaGraph/maintenance/importPages.php</code> instead. Add <code>--dry-run</code> or <code>--overwrite</code> as needed. The sample uses fictional "Demo …" archdiocese / diocese / parish pages so it will not collide with a wiki's own Organization or Grant templates.
+The direct entry point <code>php extensions/SaintapediaGraph/maintenance/importPages.php</code> also works. Add <code>--dry-run</code> or <code>--overwrite</code> as needed. The sample uses fictional "Demo …" archdiocese / diocese / parish pages so it will not collide with a wiki's own Organization or Grant templates.
 }}
 
 The directory name must be <code>SaintapediaGraph</code> (the ResourceLoader remote path is hardcoded to that name). No <code>update.php</code> run is required.

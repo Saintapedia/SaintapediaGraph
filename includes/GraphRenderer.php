@@ -84,9 +84,6 @@ class GraphRenderer {
 		if ( class_exists( \MediaWiki\Html\Html::class ) ) {
 			return \MediaWiki\Html\Html::rawElement( $element, $attribs, $contents );
 		}
-		if ( class_exists( \Html::class ) ) {
-			return \Html::rawElement( $element, $attribs, $contents );
-		}
 		$attr = '';
 		foreach ( $attribs as $k => $v ) {
 			$attr .= ' ' . htmlspecialchars( $k ) . '="' . htmlspecialchars( (string)$v ) . '"';

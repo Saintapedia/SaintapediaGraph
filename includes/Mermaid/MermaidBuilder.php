@@ -232,12 +232,6 @@ class MermaidBuilder {
 				return $title->getLocalURL();
 			}
 		}
-		if ( class_exists( \Title::class ) ) {
-			$title = \Title::newFromText( $pageTitle );
-			if ( $title ) {
-				return $title->getLocalURL();
-			}
-		}
 		return null;
 	}
 

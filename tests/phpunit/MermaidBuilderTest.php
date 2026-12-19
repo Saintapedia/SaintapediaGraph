@@ -58,7 +58,7 @@ class MermaidBuilderTest extends TestCase {
 		$g->addNode( $id, 'Page', 'Page' );
 		$src = ( new MermaidBuilder( $g, [ 'clickable' => true ] ) )->build();
 		// In unit tests Title is usually absent, so no click lines.
-		if ( !class_exists( \Title::class ) && !class_exists( \MediaWiki\Title\Title::class ) ) {
+		if ( !class_exists( \MediaWiki\Title\Title::class ) ) {
 			$this->assertStringNotContainsString( 'click ', $src );
 		} else {
 			$this->assertTrue( true );

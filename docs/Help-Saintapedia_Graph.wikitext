@@ -12,7 +12,7 @@ __TOC__
 
 * This extension (Saintapedia Graph)
 * [[mw:Extension:Cargo|Extension:Cargo]] — data comes from Cargo tables, not from wikitext lists
-* MediaWiki 1.39+ / PHP 8.1+
+* MediaWiki 1.43+ / PHP 8.1+
 
 '''You do ''not'' need Extension:Mermaid.''' Saintapedia Graph ships Mermaid 10.9.1 and renders diagrams itself.
 
@@ -569,7 +569,7 @@ Admins (from the wiki root):
 php maintenance/run.php SaintapediaGraph:importPages
 </pre>
 
-MediaWiki 1.39:
+Or the direct entry point:
 
 <pre>
 php extensions/SaintapediaGraph/maintenance/importPages.php
