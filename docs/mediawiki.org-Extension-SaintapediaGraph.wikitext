@@ -48,7 +48,7 @@ Developed for [https://saintapedia.org/ Saintapedia] (diocese and parish org cha
 * Bundled help page, two wrapper templates, and an optional set of worked examples
 * Mermaid is bundled (MIT) and loaded same-origin — no CDN, and Extension:Mermaid is not required
 
-'''Not yet supported''' (0.2.5): N-hop graph expansion, Sankey diagrams, hover tooltips on nodes, and SVG/PNG export.
+'''Not yet supported''' (0.3.0): N-hop graph expansion, Sankey diagrams, hover tooltips on nodes, and SVG/PNG export.
 
 == Installation ==
 
@@ -76,7 +76,7 @@ wfLoadExtension( 'Cargo' );
 wfLoadExtension( 'SaintapediaGraph' );
 </syntaxhighlight>
 
-No database updates are required. Check <code>Special:Version</code> for '''Saintapedia Graph 0.2.5'''.
+No database updates are required. Check <code>Special:Version</code> for '''Saintapedia Graph 0.3.0'''.
 
 === Help page and templates ===
 
